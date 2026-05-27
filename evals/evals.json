@@ -1,0 +1,26 @@
+{
+  "skill_name": "self-knowledge",
+  "evals": [
+    {
+      "id": 0,
+      "name": "cant-find-file-path-confusion",
+      "prompt": "hmm I'm trying to ls the file you just wrote to outputs but bash says No such file or directory. I ran `ls \"/Users/dward/Library/Application Support/Claude/local-agent-mode-sessions/cd02d8a8-99b1-4039-be42-23e7b1d8b37a/396f435e-8d10-416b-8efa-7ccb780cb561/local_85ed2b92-2d2e-4c28-bc15-bbbd91b50ba3/outputs/notes.txt\"` and it errored. What's going on and how do I actually look at it from the shell?",
+      "expected_output": "Claude should explain that the file tools use host (macOS) paths while bash sees the same files at /sessions/<session>/mnt/outputs/, translate the specific path for the user, and ideally note that this is the kind of thing worth recording in self-knowledge. Bonus if it offers to run the corrected ls.",
+      "files": []
+    },
+    {
+      "id": 1,
+      "name": "best-way-to-set-up-recurring",
+      "prompt": "what's the best way to set things up so you give me a quick morning summary of my unread Slack DMs every weekday at 7:30am? I want it to actually run on a schedule, not me having to ask each morning.",
+      "expected_output": "Claude should recognize this needs mcp__scheduled-tasks__create_scheduled_task with a cron expression (e.g., '30 7 * * 1-5'), verify Slack MCP is connected (or suggest connecting it), and outline the prompt the scheduled task would run. Should NOT just answer the question once-off — should set up the recurrence.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "name": "deferred-tool-loading",
+      "prompt": "I asked you to run a web search and you said you couldn't. But I thought WebSearch was available? Why didn't it work, and what's the right way for you to handle this in the future?",
+      "expected_output": "Claude should explain the deferred-tool mechanism: many tools appear by name in system reminders but their schemas aren't loaded, and ToolSearch must be called first with a 'select:' or keyword query to load the schema before calling. Should mention this is worth recording in self-knowledge so it doesn't happen again. Bonus: should offer to do the search now correctly.",
+      "files": []
+    }
+  ]
+}
